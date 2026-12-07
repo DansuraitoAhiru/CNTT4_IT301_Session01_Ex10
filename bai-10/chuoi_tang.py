@@ -12,13 +12,13 @@ def longest_growth_streak(revenues):
     longest_start = 1
     comparison = 0
 
-    for i in range(1, len(revenues)):
+    for i in range(1, len(revenues)):   # mình sẽ đếm từ ngày thứ 2
         comparison += 1
-        if revenues[i] > revenues[i-1]:
+        if revenues[i] > revenues[i-1]:  # bắt đầu ss ngày 2 với ngày 1 vì nếu lấy lun ngày 1 thì ko ngày có ngày để ss
             streak += 1
-        else:
-            streak = 1
-            day_start = i + 1
+        else:   # nếu ngày có thông số <= thông số ngày hiện tại
+            streak = 1   # reset lại
+            day_start = i + 1    # khi đã có dấu hiệu ko tăng thì bắt buộc gán lại đúng ngày mình đang xét 
 
         if streak > longest_streak:
             longest_streak = streak
@@ -35,7 +35,7 @@ def streak_message(revenues):
     if longest_streak == 1:
         return "Chưa có hai ngày liên tiếp nào doanh thu tăng."
 
-    end = start + longest_streak - 1
+    end = start + longest_streak - 1 
     return f'Chuỗi tăng dài nhất: {longest_streak} ngày, từ ngày {start} đến ngày {end}.'
 
 
@@ -48,5 +48,4 @@ if __name__ == "__main__":
     print(streak_message([4, 6, 2, 3, 5, 8]))
     print(streak_message([10]))
     print(streak_message([]))
-    print("1.000 ngày:", longest_growth_streak(
-        list(range(1000)))[2], "lần so sánh")
+    print("1.000 ngày:", longest_growth_streak(list(range(1000)))[2], "lần so sánh")
